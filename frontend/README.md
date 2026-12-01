@@ -65,11 +65,11 @@ If the task is not found, the backend returns HTTP 404.
 Base URL: http://localhost:8000
 
 | Method | Endpoint | Purpose |
-|--------|----------|---------|
+|---|---|---|
 | GET | /tasks | Retrieve all tasks |
 | POST | /tasks | Create a new task |
-| PATCH | /tasks/{id} | Update task completion |
-| DELETE | /tasks/{id} | Delete a task (confirm with backend developer) |
+| PATCH | /tasks/{task_id} | Update task completion |
+| DELETE | /tasks/{task_id} | Delete a task (204 No Content on success) |
 
 ### Create Task Request
 
@@ -84,7 +84,7 @@ Example response:
 {"id": 1, "title": "Learn Python", "done": false}
 
 ## 8. Validation and Safety
-
+- API requests must include the authentication credentials required by the backend.
 - Empty task titles should not be submitted.
 - Task titles should be displayed as plain text, not HTML.
 - API errors should be handled appropriately.
